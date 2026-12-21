@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ER shift board</title>
+<link rel="stylesheet" href="style.css">
+<meta name="claude:search" content="A mobile patient tracking board for an emergency department senior resident supervising junior doctors through a shift. The senior adds the juniors on shift by name, and each junior has a column of patient cards with bed, chief complaint, working diagnosis, live timers for pending labs, imaging and consults, re-assessment times and disposition. An action list surfaces results that came back, overdue re-assessments, long-pending studies and consults past the time limit, a quick-update box takes a spoken or typed note and fills the cards, and a handover button builds an I-PASS style summary. Similar to an ED tracking board or a resident's brain sheet.">
+<meta name="theme-color" content="#e4002b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <div><h1>Shift board</h1><div class="sub num" id="shiftTxt">Shift</div></div>
+      <nav>
+        <button class="tb" data-a="team">Team</button>
+        <button class="tb" data-a="ho">Handover</button>
+        <button class="tb" data-a="menu">More</button>
+      </nav>
+    </div>
+    <div class="tabs">
+      <button data-a="tab" data-v="board" id="t-board">Board</button>
+      <button data-a="tab" data-v="act" id="t-act">Action list</button>
+      <button data-a="tab" data-v="closed" id="t-closed">Closed</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="qa">
+    <label for="qa-t" class="lab">Quick update — speak or type, then Go</label>
+    <textarea id="qa-t" rows="2" placeholder="Bed 7 with Ahmed, 34 female, abdominal pain, waiting for CT and surgery consult" autocomplete="off"></textarea>
+    <div class="qa-b">
+      <button id="qa-mic" hidden aria-label="Dictate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Speak</span></button>
+      <button id="qa-lang" class="lang" hidden aria-label="Speech language">EN</button>
+      <span class="hint" id="qa-hint">On iPhone, tap the mic key on your keyboard to speak.</span>
+      <button id="qa-go">Go</button>
+    </div>
+  </section>
+  <div class="stats" id="stats"></div>
+  <div class="crew" id="crew"></div>
+  <input id="q" type="search" placeholder="Search bed, complaint, dx, doctor" autocomplete="off" aria-label="Search patients">
+  <p class="note" id="note">Bed numbers only — no names or MRN. Everything is saved on this device only.</p>
+</div>
+
+<main class="wrap" id="main"></main>
+<button class="fab" data-a="new">+ Patient</button>
+<div id="toast" hidden role="status"></div>
+
+<div id="ov" hidden><div id="sh" role="dialog" aria-modal="true"></div></div>
+
+<script src="app1.js"></script>
+<script src="app2.js"></script>
+
+</body>
+</html>
